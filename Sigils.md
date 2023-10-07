@@ -9,7 +9,8 @@ All sigils in the main mod use the same guid: **zorro.inscryption.infiniscryptio
 **Note**: If an image link is broken, this means that the sigil is not yet available in the most recently published version of the mod
 
 |Icon|Name|Power Level|Description|
-|---|---|---|---||[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_conduit_gain_flying.png]]|Airborne Conduit|1|Cards within a circuit completed by [creature] have Airborne.|
+|---|---|---|---|
+|[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_conduit_gain_flying.png]]|Airborne Conduit|1|Cards within a circuit completed by [creature] have Airborne.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_latch_flying.png]]|Airborne Latch|1|When [creature] perishes, its owner chooses a creature to gain the Airborne sigil.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_alarmup.png]]|Alarm Clock|1|The creature that this sigil is pointing to will gain +1 attack. The clock will turn at the beginning of the player's turn.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_greengembuffenemy.png]]|Annoying Without Green|1|The creature opposing [creature] gains 1 power unless the owner of [creature] also controls a Green Mox.|
