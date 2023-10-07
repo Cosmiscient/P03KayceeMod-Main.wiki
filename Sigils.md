@@ -113,3 +113,53 @@ public class MyConduitAbility : ConduitGainAbility
 Note: when registering your ability with the `AbilityManager`, you must set `passive = false` on the `AbilityInfo`. This may look like a passive ability, but it relies on triggers to keep everything in sync.
 
 Currently, you can give at most two abilities. You really should only give one ability at a time; generally the only reason you would have a conduit grant a second ability is if you are giving both a positive and a negative ability. 
+
+### Cards With X Have Y
+
+This sigil template is another ability granting template. These sigils say that cards that have some ability gain some other ability. This is currently only used in one place; the "Brittle Lord" ability which grants Unkillable to all Brittle cards you control. The template ability here is `Infiniscryption.P03KayceeRun.Cards.CardsWithAbilityHaveAbility`, and the relevant sample code looks like this:
+
+```c#
+using Infiniscryption.P03KayceeRun.Cards;
+
+public class BrittleGainsUndying : CardsWithAbilityHaveAbility
+{
+    public override Ability RequiredAbility => Ability.Brittle;
+    public override Ability GainedAbility => Ability.DrawCopyOnDeath;
+    public override bool AppliesToOpposing => false;
+    public override bool AppliesToFriendly => true;
+}
+```
+
+### Ability When Unpowered
+
+The base game has plenty of examples of how to have abilities ("cell" abilities) that apply when the card is powered. Internally, there isn't anything particular special about the trigger handlers to make these work; the `RespondsTo` overrides simply check to see if the card is within a completed circuit. Visually, however, the color of the ability icon on the card changes when the card is powered, and this color changing behavior is implemented by setting `conduitCell = true` on the `AbilityInfo` associated with the ability.
+
+This mod has a number of abilities that work the other way; the card has the ability unless it's powered. Here, the color-changing needs to work in the opposite direction; the default color needs to be on normally, and then switch to the alternate color when the card is powered on. The logic to make this is all implemented for you; you simply need to set the following extension property on the `AbilityInfo` object:
+
+```c#
+info.hasColorOverride = true;
+info.conduitCell = true;
+info.SetExtendedProperty("InverseCell", true);
+```
+
+### Ability With/Without Mox
+
+Analogous to "ability when powered," this mod also supports "ability with or without mox." The idea is that the ability turns on (or off) when you control a particular mox. Once again, there are two parts to making this work. First, you need to check to see if the card is eligible for the gem bonus, and there is an extension method to help you out here. Remember that the resources manager does not track the opponent's gems, so if you want this particular sigil to work for both the player and the opponent, checking to see if the gem bonus is active is a little bit complicated. Use the extension method to make your life easier:
+
+```c#
+public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
+{
+    return base.RespondsToDie(wasSacrifice, killer) 
+           && Card.EligibleForGemBonus(GemType.Blue);
+}
+```
+
+Next, you need to mark the ability as changing color based on gems. Once again, this is handled by extension properties:
+
+```c#
+info.hasColorOverride = true;
+info.colorOverride = GameColors.Instance.purple;
+info.SetExtendedProperty("FromBlue", true); // This could be from Blue, Orange, or Green
+info.SetExtendedProperty("FromBlueInverse", true); // Or you can have this behave in the inverse; i.e., show the color when you DON'T have the gem.
+```
+
