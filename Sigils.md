@@ -93,3 +93,23 @@ All sigils in the main mod use the same guid: **zorro.inscryption.infiniscryptio
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/assets/ability_vessel_heart.png]]|Vessel Heart|1|When a card bearing this sigil perishes, a vessel is created in its place.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/assets/ability_celldesubmerge.png]]|Waterborne When Unpowered|0|If [creature] is NOT within a circuit it submerges itself during its opponent's turn. While submerged, opposing creatures attack its owner directly.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/assets/ability_activatedzipbomb.png]]|Zip of Death|1|Take 2 damage.|
+
+## Sigil Templates
+
+### Conduit Gain Ability
+
+A number of sigils follow the "cards within this conduit gain an ability" template. All of the scaffolding to build additional sigils in this template has been done for you already; you simply need your ability behavior to inherit from `Infiniscryption.P03KayceeRun.Cards.ConduitGainAbility`:
+
+```c#
+using Infiniscryption.P03KayceeRun.Cards;
+
+public class MyConduitAbility : ConduitGainAbility
+{
+    protected override Ability AbilityToGive => Ability.None; // The first ability to give
+    protected override Ability SecondaryAbilityToGive => Ability.None; // The second ability to give
+}
+```
+
+Note: when registering your ability with the `AbilityManager`, you must set `passive = false` on the `AbilityInfo`. This may look like a passive ability, but it relies on triggers to keep everything in sync.
+
+Currently, you can give at most two abilities. You really should only give one ability at a time; generally the only reason you would have a conduit grant a second ability is if you are giving both a positive and a negative ability. 
