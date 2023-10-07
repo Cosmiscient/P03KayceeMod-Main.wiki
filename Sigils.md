@@ -64,10 +64,6 @@ All sigils in the main mod use the same guid: **zorro.inscryption.infiniscryptio
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ActivatedRandomPowerEnergy-3Energy.png]]|Power Dice|4|Pay 3 Energy to set the power of [creature] randomly between 1 and 6.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_powersink.png]]|Power Drain|-3|[creature] consumes all of its owner's available energy each turn.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_cellsteeltrap.png]]|Power Trap|1|When a card bearing this sigil perishes while in a circuit, the creature opposing it perishes as well. A Vessel is created in your hand.|
-|[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_coder.png]]|Programmer|3|public override IEnumerator OnUpkeep(){
-  if (this.codeCard == null) this.codeCard = BoardManager.CreateCard('CODE');
-  else this.codeCard.AddTemporaryMod();
-}|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_latch_rampage.png]]|Rampage Latch|1|When [creature] perishes, its owner chooses a creature to gain the Rampager sigil. The target will immediately rampage once when the latch is applied.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_lifecycle.png]]|Rapid Recycle|3|Pay 1 Energy to choose another card you control to die and immediately respawn. You may only activate this ability once per turn.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/tree/main/assets/ability_refill_battery.png]]|Recharge|1|When [creature] is played, one energy will be refilled (up to the player's maximum energy)|
