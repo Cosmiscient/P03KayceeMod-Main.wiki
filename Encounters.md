@@ -13,12 +13,12 @@ You need to understand how difficulty works in this mod before you start buildin
 
 All encounters have a difficulty level from 0 to 6. Difficulty level is calculated based on the number of maps you have completed and how many difficulty modifiers (challenges) you have activated. The formula is "number of maps completed" + "number of difficulty challenges" + "1 more if you've completed at least one map" - or you can use this lookup table
 
-|                 | **0 Extra Difficulty** | **1 Extra Difficulty** | **2 Extra Difficulty ** |
-|:----------------|:----------------------:|:----------------------:|:-----------------------:|
-| **First Map**   |          0             |            1           |             2           |
-| **Second Map**  |          2             |            3           |             4           |
-| **Third Map**   |          3             |            4           |             5           |
-| **Fourth Map**  |          4             |            5           |             6           |
+|                 | **0 Extra Difficulty** | **1 Extra Difficulty** | **2 Extra Difficulty** |
+|:----------------|:----------------------:|:----------------------:|:----------------------:|
+| **First Map**   |          0             |            1           |             2          |
+| **Second Map**  |          2             |            3           |             4          |
+| **Third Map**   |          3             |            4           |             5          |
+| **Fourth Map**  |          4             |            5           |             6          |
 
 ## Creating an encounter
 
