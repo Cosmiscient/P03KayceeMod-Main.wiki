@@ -29,6 +29,10 @@ CardInfo myCard = (...);
 myCard.AddMetaCategories(WizardRegion);
 ```
 
+# How to add new starter decks
+
+This is actually really simple. You just need to use the Modding API's standard mechanism for adding starter decks, and then make sure that the starter deck has at least one card in it with the card temple set to `CardTemple.Tech`. That's it. All starter decks with `CardTemple.Tech` will appear in the start screen.
+
 # How to add new challenges
 
 Some challenges simply don't work in this context. Any challenge that doesn't work will be 'locked' and you won't be able to select it.
