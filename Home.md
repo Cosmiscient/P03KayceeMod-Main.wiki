@@ -6,9 +6,9 @@ This is a guide for developers. It is mean to document all of the content in the
 
 # How to add new cards to the pool
 
-If you want to add more cards to the pool for use in this mod, you need to add one of five new unique metacategories to your cards. These metacategories control which regions the cards can appear in choice nodes. For example, a card that has the 'TechRegionCards' can only show up in the draft node at the hub of the map, or in choice nodes in the Tech region ("Resplendent Bastion").
+If you want to add more cards to the pool for use in this mod, you need to add one of five new unique metacategories to your cards. These metacategories control which regions the cards can appear in choice nodes. For example, a card that has the `TechRegionCards` can only show up in the draft node at the hub of the map, or in choice nodes in the Tech region ("Resplendent Bastion").
 
-All of these metacategories have this plugin's GUID: 'zorro.inscryption.infiniscryption.p03kayceerun'
+All of these metacategories have this plugin's GUID: `zorro.inscryption.infiniscryption.p03kayceerun`
 
 The five metacategories are:
 
