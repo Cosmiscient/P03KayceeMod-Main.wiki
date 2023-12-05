@@ -4,6 +4,16 @@ This is the developer hub for "P03 In Kaycee's Mod."
 
 This is a guide for developers. It is mean to document all of the content in the mod and how you can add more content of your own to the mod. It is not meant to be a guide for players.
 
+# Important Information
+
+The BepInEx plugin guid for this mod is: **zorro.inscryption.infiniscryption.p03kayceerun**
+
+The card prefix for the standard cards in the mod is: **P03KCM**
+
+The card prefix for the cards in Expansion Pack 1 is: **P03KCMXP1**
+
+The card prefix for the cards in Expansion Pack 2 is: **P03KCMXP2**
+
 # How to add new cards to the pool
 
 If you want to add more cards to the pool for use in this mod, you need to add one of five new unique metacategories to your cards. These metacategories control which regions the cards can appear in choice nodes. For example, a card that has the `TechRegionCards` can only show up in the draft node at the hub of the map, or in choice nodes in the Tech region ("Resplendent Bastion").
