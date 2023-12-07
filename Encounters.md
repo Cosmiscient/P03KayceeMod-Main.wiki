@@ -76,4 +76,4 @@ Okay, now let's make it even more scary at the sixth difficulty:
 Enemy("Automaton", overclock: 3, replacement: "CloserBot", difficulty: 6)
 ```
 
-If you want to see how we defined all of the encounters for this mod to get examples of what this looks like, you can just look in the `EncounterDefinitions.cs` file.
+If you want to see how we defined all of the encounters for this mod to get examples of what this looks like, you can just look in the `[EncounterDefinitions.cs](https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/encounters/EncounterDefinitions.cs)` file.
