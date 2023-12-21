@@ -197,3 +197,13 @@ private static IEnumerator TippedScalesQuest(IEnumerator sequence)
     }
 }
 ```
+
+# How to test a quest
+
+Since quests are added to a pool and randomly selected, you might have to wait for a long time for your new quest to appear. You can bypass this by using the debug string in the configuration file for this mod. Set this value anywhere in the debug string and the quest will always be generated on the first map:
+
+```
+event[zorro.inscryption.infiniscryption.p03kayceerun_Power Up The Tower]
+```
+
+The format is `event[MODGUID_QUESTNAME]`. In this example, the "Power Up The Tower" quest will be generated on the first map.
