@@ -2,17 +2,23 @@
 
 This is the developer hub for "P03 In Kaycee's Mod."
 
-This is a guide for developers. It is mean to document all of the content in the mod and how you can add more content of your own to the mod. It is not meant to be a guide for players.
+This is a guide for developers. It is mean to document all of the content in the mod and how you can add more content of your own. It is not meant to be a guide for players.
 
 # Important Information
 
 The BepInEx plugin guid for this mod is: **zorro.inscryption.infiniscryption.p03kayceerun**
 
+The BepInEx plugin guid for the *sigils* in the Sigil Library is: **zorro.inscryption.infiniscryption.p03sigillibrary**
+
 The card prefix for the standard cards in the mod is: **P03KCM**
+
+The card prefix for the cards that exist solely to support Sigil Library sigils is: **P03SIG**
 
 The card prefix for the cards in Expansion Pack 1 is: **P03KCMXP1**
 
 The card prefix for the cards in Expansion Pack 2 is: **P03KCMXP2**
+
+The card prefix for the cards in Expansion Pack 2 is: **P03KCMXP3**
 
 # How to add new cards to the pool
 
