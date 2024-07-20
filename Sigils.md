@@ -13,7 +13,7 @@ All sigils in the sigil library use the guid: **zorro.inscryption.infiniscryptio
 Some of these sigils may use supplementary mechanics. These mechanics are explained below.
 
 |Icon|Name|Rulebook Description|
-|---|---|---|---|
+|---|---|---|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_conduit_gain_flying.png]]|Airborne Conduit|Cards within a circuit completed by [creature] have Airborne.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_latch_flying.png]]|Airborne Latch|When [creature] perishes, its owner chooses a creature to gain the Airborne sigil.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_alarmup.png]]|Alarm Clock|The creature that this sigil is pointing to will gain +1 attack. The clock will turn at the beginning of the player's turn.|
