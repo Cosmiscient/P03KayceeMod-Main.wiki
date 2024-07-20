@@ -10,6 +10,8 @@ All sigils in the sigil library use the guid: **zorro.inscryption.infiniscryptio
 
 ## Complete Sigil List
 
+Some of these sigils may use supplementary mechanics. These mechanics are explained below.
+
 |Icon|Name|JSON Loader Syntax|Rulebook Description|
 |---|---|---|---|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_conduit_gain_flying.png]]|Airborne Conduit|zorro.inscryption.infiniscryption.p03sigillibrary.Airborne Conduit|Cards within a circuit completed by [creature] have Airborne.|
@@ -134,6 +136,63 @@ All sigils in the sigil library use the guid: **zorro.inscryption.infiniscryptio
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_zap.png]]|Zap|zorro.inscryption.infiniscryption.p03sigillibrary.Zap|Deals damage directly to the target.|
 |[[https://github.com/Cosmiscient/P03KayceeMod-Main/blob/main/P03SigilLibrary/assets/ability_activatedzipbomb.png]]|Zip of Death|zorro.inscryption.infiniscryption.p03sigillibrary.Zip of Death|Take 2 damage.|
 
+## Dependency note
+
+**Everything below this line requires you to make the PO3 Sigilarium a dependency of your mod, and to have the P03 Sigilarium DLL as a referenced assembly for your C# project**
+
+## Supplementary Mechanics
+
+### Fuel (Beta Release)
+
+Fuel is a secondary resource that can be attached to specific cards. If a card has fuel, a fuel gauge will appear showing the card's current fuel level. Sigils can then spend that fuel (either through an activated ability or automatically) as part of their trigger resolution. Activated sigils that spend fuel can only be activated once each turn.
+
+Card cannot have more than 4 fuel at any time.
+
+Fuel is in beta right now; the visualization and fuel gauge used by fuel is subject to change at any time.
+
+Fuel activated abilities should inherit from the abstract `FuelActivatedAbilityBehaviour` base class. Implement your activated code in the `ActivateAfterSpendFuel` abstract method.
+
+To give a card fuel, use the `SetStartingFuel` extension method (C#):
+
+```c#
+CardManager.New("Prefix", "CardName", "Card Name", 1, 1)
+  .SetCost(bonesCost: 3)
+  .SetStartingFuel(3)
+  ...
+```
+
+If you are using the JSON loader, you can set the `FuelManager.StartingFuel` extension property to set the card's starting fuel.
+
+To spend fuel in a coroutine, use the `TrySpendFuel` extension method of `PlayableCard`. If this method returns true, the card had enough fuel to activate and that fuel will be automatically deducted from the card's current fuel:
+
+```c#
+public override IEnumerator OnUpkeep(bool playerUpkeep)
+{
+  if (this.Card.TrySpendFuel(1))
+  {
+    // Do something
+  }
+}
+```
+
+### Sacrifice Triggers
+
+You can now write sigils that respond to when cards are sacrificed to pay their cost by implementing the `IAbsorbSacrifices` interface. The sacrifice trigger provided by this interface fires when the card is about to be sacrificed, but before it actually dies. This example ability causes cards that are sacrificed to pay for this card to explode when they die:
+
+```c#
+public class SacrificeExplode : AbilityBehaviour, IAbsorbSacrifices
+{
+  public bool RespondsToCardSacrificedAsCost(PlayableCard sacrifice) => !sacrifice.HasAbility(Ability.ExplodeOnDeath);
+
+  public IEnumerator OnCardSacrificedAsCost(PlayableCard sacrifice)
+  {
+    sacrifice.Status.hiddenAbilities.Add(Ability.ExplodeOnDeath);
+    sacrifice.AddTemporaryMod(new(Ability.ExplodeOnDeath));
+    yield break;
+  }
+}
+```
+
 ## C# Sigil Templates
 
 ### Conduit Gain Ability
@@ -170,6 +229,8 @@ public class BrittleGainsUndying : CardsWithAbilityHaveAbility
 }
 ```
 
+If `RequiredAbility` is set to `Ability.None`, this is interpreted as "no restriction," which causes all cards to gain the ability.
+
 ### Ability When Unpowered
 
 The base game has plenty of examples of how to have abilities ("cell" abilities) that apply when the card is powered. Internally, there isn't anything particular special about the trigger handlers to make these work; the `RespondsTo` overrides simply check to see if the card is within a completed circuit. Visually, however, the color of the ability icon on the card changes when the card is powered, and this color changing behavior is implemented by setting `conduitCell = true` on the `AbilityInfo` associated with the ability.
@@ -184,7 +245,7 @@ info.SetExtendedProperty("InverseCell", true);
 
 ### Ability With/Without Mox
 
-Analogous to "ability when powered," this mod also supports "ability with or without mox." The idea is that the ability turns on (or off) when you control a particular mox. Once again, there are two parts to making this work. First, you need to check to see if the card is eligible for the gem bonus, and there is an extension method to help you out here. Remember that the resources manager does not track the opponent's gems, so if you want this particular sigil to work for both the player and the opponent, checking to see if the gem bonus is active is a little bit complicated. Use the extension method to make your life easier:
+Analogous to "ability when powered," this mod also supports "ability with or without mox." The idea is that the ability turns on (or off) when you control a particular mox. Once again, there are two parts to making this work. First, you need to check to see if the card is eligible for the gem bonus, and there is an extension method to help you out here. Remember that the resources manager does not track the opponent's gems, so if you want this particular sigil to work for both the player and the opponent, checking to see if the gem bonus is active is a little bit complicated. Use the extension method `EligibleForGemBonus` to make your life easier:
 
 ```c#
 public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer)
